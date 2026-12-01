@@ -24,10 +24,14 @@ export const useMembersStore = defineStore('members', () => {
         // nama diambil dari field "name" GitHub; cadangan: nama lokal
         name: profile?.name || member.name,
         // nama depan pendek untuk tombol (mis. "Contact Niken"); dari data lokal 'NIKEN' -> 'Niken'
-        shortName: member.name.charAt(0).toUpperCase() + member.name.slice(1).toLowerCase(),
+        shortName: member.name
+          .trim()
+          .split(/\s+/)
+          .map((kata) => kata.charAt(0).toUpperCase() + kata.slice(1).toLowerCase())
+          .join(' '),
         avatarUrl: profile?.avatarUrl ?? null,
-        // bio GitHub sering kosong -> pakai bio lokal sebagai cadangan
-        bio: profile?.bio || member.bio,
+        // pakai bio lokal; bio GitHub hanya cadangan kalau bio lokal kosong
+        bio: member.bio || profile?.bio,
         githubUrl: profile?.profileUrl || (username ? `https://github.com/${username}` : member.github),
         fromGithub: Boolean(profile),
       }

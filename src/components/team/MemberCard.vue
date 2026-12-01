@@ -45,9 +45,9 @@ watch(
       <AppButton
         class="member-contact"
         :to="{ name: 'contact', query: { member: member.id } }"
-        :aria-label="`Contact ${member.shortName}`"
+        :aria-label="`Contact ${member.shortName.split(' ')[0]}`"
       >
-        Contact {{ member.shortName }}
+        Contact {{ member.shortName.split(' ')[0] }}
         <span aria-hidden="true">→</span>
       </AppButton>
     </div>
