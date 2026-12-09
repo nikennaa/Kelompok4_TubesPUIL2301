@@ -50,6 +50,7 @@ watch(projectId, () => {
 
 onMounted(() => {
   if (projectsStore.status === 'idle') projectsStore.fetchProjects()
+  if (membersStore.status === 'idle') membersStore.fetchProfiles()
 })
 
 function handleBackClick(event) {
