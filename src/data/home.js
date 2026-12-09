@@ -1,5 +1,9 @@
 export const homeMembers = ['REFA', 'NIKEN', 'ALIFFIA', 'NADYA', 'ALVIA', 'DIVA']
 
+// Proyek yang ditampilkan di "Projects Highlight" (Home). Ganti/urutkan id sesuai selera.
+// Id harus sama dengan id di public/data/projects.json — datanya diambil dari sana.
+export const featuredProjectIds = ['er-wedding', 'kavo', 'dashboard-kepuasan-layanan-digital']
+
 // Id harus sama dengan id di public/data/projects.json
 export const homeProjects = [
   {

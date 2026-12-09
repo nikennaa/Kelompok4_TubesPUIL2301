@@ -59,9 +59,9 @@ watch(
   display: flex;
   min-width: 0; /* cegah isi melebarkan kartu di dalam grid */
   flex-direction: column;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid var(--pink-line);
-  border-radius: 24px;
+  border-radius: 16px;
   background: var(--white);
   box-shadow: 0 10px 30px rgba(16, 5, 38, 0.06);
   transition:
@@ -78,10 +78,10 @@ watch(
 
 .member-photo {
   display: grid;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1; /* sebelumnya 4:5 (terlalu tinggi) */
   place-items: center;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 12px;
   background: var(--pink-soft);
 }
 
@@ -104,45 +104,51 @@ watch(
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  padding: 18px 12px 12px;
+  padding: 16px 16px 8px; /* + padding card 8px = 24px dari tepi card */
 }
 
 .member-role {
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .member-card h3 {
-  margin: 6px 0 8px;
+  margin: 8px 0;
   font:
     700 20px / 1.3 Manrope,
     sans-serif;
   overflow-wrap: anywhere;
 }
 
+/* maks. 4 baris -> kurangi noise (heuristic 8) & tinggi card tidak melar */
 .member-bio {
+  display: -webkit-box;
   margin: 0;
-  font-size: 13px;
-  line-height: 1.65;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 .member-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 16px 0 20px;
+  gap: 8px;
+  margin: 16px 0 24px;
 }
 
 .member-tag {
   max-width: 100%;
-  padding: 6px 10px;
+  padding: 4px 8px;
   border: 1px solid var(--pink-line);
   border-radius: 6px;
   background: var(--pink-soft);
   color: var(--ink);
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -157,7 +163,7 @@ watch(
 
 @media (max-width: 700px) {
   .member-photo {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3; /* 1 kolom penuh -> dipendekkan lagi */
   }
 }
 </style>

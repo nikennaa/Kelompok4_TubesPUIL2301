@@ -16,11 +16,11 @@ onMounted(() => {
 
 <template>
   <div>
-    <section class="about-hero container">
+    <section class="page-hero container">
       <div class="about-hero-copy">
-        <span class="about-eyebrow">GET TO KNOW US</span>
-        <h1>Our Team</h1>
-        <p>Kenali orang-orang di balik Kelompok 4, keahlian, dan hal yang mereka bawa ke dalam tim.</p>
+        <span class="page-eyebrow">GET TO KNOW US</span>
+        <h1 class="page-title">Our Team</h1>
+        <p class="page-lead">Kenali orang-orang di balik Kelompok 4, keahlian, dan hal yang mereka bawa ke dalam tim.</p>
       </div>
 
       <!-- dekoratif saja, jadi disembunyikan dari pembaca layar -->
@@ -56,13 +56,6 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.about-hero {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 32px;
-  padding-block: 80px 20px;
-}
 
 .about-hero-emoji {
   position: relative;
@@ -123,28 +116,6 @@ onMounted(() => {
   }
 }
 
-.about-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-}
-
-.about-hero h1 {
-  max-width: 680px;
-  margin-block: 18px;
-  color: var(--pink);
-  font:
-    800 clamp(38px, 5vw, 60px) / 1.1 Manrope,
-    sans-serif;
-  letter-spacing: -0.04em;
-}
-
-.about-hero p {
-  max-width: 560px;
-  font-size: 14px;
-  line-height: 1.85;
-}
-
 .about-section {
   padding-block: 80px;
 }
@@ -196,8 +167,8 @@ onMounted(() => {
 
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
 }
 
 @media (max-width: 800px) {
@@ -207,10 +178,6 @@ onMounted(() => {
 }
 
 @media (max-width: 700px) {
-  .about-hero {
-    grid-template-columns: 1fr;
-    padding-top: 55px;
-  }
 
   .about-hero-emoji {
     width: 130px;

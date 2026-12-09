@@ -32,3 +32,50 @@
   background: var(--white);
   color: var(--pink);
 }
+
+/* ---------- Judul hero halaman (About, Projects Showcase, Contact) ----------
+   Satu sumber ukuran font supaya semua halaman identik. */
+.page-eyebrow {
+  display: inline-block;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.page-title {
+  max-width: 680px;
+  margin: 18px 0;
+  color: var(--pink);
+  font: 800 clamp(38px, 5vw, 60px) / 1.1 Manrope, sans-serif;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.page-lead {
+  max-width: 560px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* ---------- Hero halaman: tinggi & jarak SAMA di About, Projects Showcase, Contact ----------
+   Isi kanan (animasi/foto) harus muat di dalam tinggi ini, jangan menambah tinggi hero. */
+.page-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+  min-height: 320px;
+  padding-block: 56px 24px;
+}
+
+@media (max-width: 800px) {
+  .page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 32px;
+    min-height: 0;
+    padding-block: 40px 16px;
+  }
+}

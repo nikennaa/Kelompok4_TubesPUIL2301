@@ -3,6 +3,7 @@ import { computed, onMounted } from 'vue'
 import { useProjectsStore } from '../stores/projects'
 import { useProjectFilter } from '../composables/useProjectFilter'
 import ProjectCard from '../components/project/ProjectCard.vue'
+import ProjectSpotlight from '../components/project/ProjectSpotlight.vue'
 import AppButton from '../components/ui/AppButton.vue'
 
 const store = useProjectsStore()
@@ -32,19 +33,20 @@ onMounted(() => {
 
 <template>
   <div>
-    <section class="showcase-hero container">
-      <span class="showcase-eyebrow">OUR WORK / SELECTED PROJECTS</span>
-      <h1>Ideas made tangible.</h1>
-      <p>Kumpulan proyek, eksplorasi, dan solusi digital dari anggota Kelompok 4.</p>
+    <section class="page-hero container">
+      <div class="showcase-hero-copy">
+        <span class="page-eyebrow">OUR WORK</span>
+        <h1 class="page-title">Projects Showcase</h1>
+        <p class="page-lead">
+          Kumpulan proyek, eksplorasi, dan solusi digital dari anggota Kelompok 4.
+        </p>
+      </div>
+
+      <!-- dokumentasi tiap proyek bergantian; klik -> detail proyek -->
+      <ProjectSpotlight v-if="isSuccess" :projects="store.projects" />
     </section>
 
     <section class="showcase-section container">
-      <div class="showcase-heading">
-        <h2>Projects Showcase</h2>
-        <h3>Explore our projects</h3>
-        <p>Cari proyek berdasarkan judul, kategori, atau anggota yang berkontribusi.</p>
-      </div>
-
       <div class="showcase-filter" role="search">
         <label class="showcase-search">
           <svg
@@ -140,56 +142,9 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.showcase-hero {
-  padding-block: 80px 20px;
-}
-
-.showcase-eyebrow {
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-}
-
-.showcase-hero h1 {
-  max-width: 680px;
-  margin-block: 18px;
-  color: var(--pink);
-  font: 800 clamp(38px, 5vw, 60px) / 1.1 Manrope, sans-serif;
-  letter-spacing: -0.04em;
-}
-
-.showcase-hero > p {
-  max-width: 560px;
-  font-size: 14px;
-  line-height: 1.85;
-}
 
 .showcase-section {
-  padding-block: 80px;
-}
-
-.showcase-heading {
-  margin-bottom: 36px;
-}
-
-.showcase-heading h2 {
-  margin: 0 0 10px;
-  color: var(--pink);
-  font: 800 clamp(30px, 4vw, 44px) / 1.2 Manrope, sans-serif;
-  letter-spacing: -0.03em;
-}
-
-.showcase-heading h3 {
-  margin: 0 0 10px;
-  font: 700 20px Manrope, sans-serif;
-}
-
-.showcase-heading p {
-  max-width: 600px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
+  padding-block: 40px 80px;
 }
 
 /* ---------- Filter ---------- */
@@ -279,10 +234,17 @@ onMounted(() => {
 }
 
 /* ---------- Grid ---------- */
+/* Grid 12 kolom: card = 4 kolom (3 per baris). Tablet 8 kolom: 2 per baris. Mobile 4 kolom: 1 per baris. */
 .showcase-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1000px) {
+  .showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---------- Skeleton ---------- */
@@ -294,14 +256,14 @@ onMounted(() => {
 }
 
 .showcase-skeleton-cover {
-  height: 170px;
+  aspect-ratio: 2 / 1; /* sama dengan cover card */
   background: var(--pink-soft);
 }
 
 .showcase-skeleton-body {
   display: grid;
   gap: 12px;
-  padding: 23px;
+  padding: 24px;
 }
 
 .showcase-skeleton-line {
@@ -359,9 +321,6 @@ onMounted(() => {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 700px) {
-  .showcase-hero {
-    padding-top: 55px;
-  }
 
   .showcase-section {
     padding-block: 60px;

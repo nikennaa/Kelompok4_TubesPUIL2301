@@ -1,6 +1,23 @@
 <script setup>
-import { homeProjects } from '../../data/home'
+import { computed, onMounted } from 'vue'
+import { featuredProjectIds } from '../../data/home'
+import { useProjectsStore } from '../../stores/projects'
+import ProjectCard from '../project/ProjectCard.vue'
 import AppButton from '../ui/AppButton.vue'
+
+// Memakai ProjectCard & data yang sama dengan halaman Projects Showcase
+// (public/data/projects.json), jadi tampilan dan cover foto selalu konsisten.
+const store = useProjectsStore()
+
+onMounted(() => {
+  if (store.status === 'idle') store.fetchProjects()
+})
+
+const featured = computed(() =>
+  featuredProjectIds.map((id) => store.getById(id)).filter(Boolean),
+)
+const isLoading = computed(() => store.status === 'idle' || store.status === 'loading')
+const isError = computed(() => store.status === 'error')
 </script>
 
 <template>
@@ -12,130 +29,53 @@ import AppButton from '../ui/AppButton.vue'
         <p>Tiga proyek pilihan yang menjadi bagian dari perjalanan kami.</p>
       </header>
 
-      <div class="home-project-grid">
-        <article v-for="project in homeProjects" :key="project.id" class="home-project-card">
-          <div class="home-project-cover">
-            <span class="home-project-cover-label">PROJECT / {{ project.id.toUpperCase() }}</span>
-          </div>
+      <div v-if="isLoading" class="home-project-grid" role="status" aria-label="Memuat proyek">
+        <div v-for="n in 3" :key="n" class="home-project-skeleton" aria-hidden="true"></div>
+      </div>
 
-          <div class="home-project-content">
-            <div class="home-project-meta">
-              <span>{{ project.category }}</span>
-              <span>{{ project.members.length }} contributors</span>
-            </div>
+      <div v-else-if="isError" class="home-project-state" role="alert">
+        <p>{{ store.errorMessage }}</p>
+        <AppButton @click="store.fetchProjects({ force: true })">Try again</AppButton>
+      </div>
 
-            <h3>{{ project.title }}</h3>
-            <p>{{ project.summary }}</p>
-
-            <div class="home-project-tags">
-              <span v-for="technology in project.technologies" :key="technology">
-                {{ technology }}
-              </span>
-            </div>
-
-            <AppButton :to="{ name: 'project-detail', params: { id: project.id } }" size="sm">
-              View Detail Project
-              <span aria-hidden="true">↗</span>
-            </AppButton>
-          </div>
-        </article>
+      <div v-else class="home-project-grid">
+        <ProjectCard v-for="project in featured" :key="project.id" :project="project" />
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* grid 12 kolom: 3 card (masing-masing 4 kolom), gap 24px */
 .home-project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
 }
 
-.home-project-card {
-  overflow: hidden;
+.home-project-skeleton {
+  min-height: 420px;
   border: 1px solid var(--pink-line);
-  border-radius: 17px;
-  background: var(--white);
-  transition:
-    transform 0.25s,
-    border-color 0.25s,
-    box-shadow 0.25s;
-}
-
-.home-project-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--pink);
-  box-shadow: 0 12px 30px var(--pink-shadow);
-}
-
-.home-project-cover {
-  position: relative;
-  height: 170px;
-  overflow: hidden;
-  padding: 20px;
-  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
-}
-
-.home-project-cover::after {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  background-size: 28px 28px;
-  content: '';
-}
-
-.home-project-cover-label {
-  position: relative;
-  z-index: 1;
-  color: var(--white);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-}
-
-.home-project-content {
-  padding: 23px;
-}
-
-.home-project-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 10px;
-}
-
-.home-project-content h3 {
-  margin: 12px 0 8px;
-  font:
-    700 19px Manrope,
-    sans-serif;
-}
-
-.home-project-content > p {
-  min-height: 42px;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.home-project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 17px 0;
-}
-
-.home-project-tags span {
-  padding: 6px 9px;
-  border: 1px solid var(--pink-line);
-  border-radius: 6px;
+  border-radius: 16px;
   background: var(--pink-soft);
-  color: var(--ink);
-  font-size: 10px;
 }
 
-@media (max-width: 900px) {
+.home-project-state {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border: 1px dashed var(--pink);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.home-project-state p {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
   .home-project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -1,5 +1,6 @@
 <script setup>
 import AppButton from '../ui/AppButton.vue'
+import ProjectCover from './ProjectCover.vue'
 
 defineProps({
   project: { type: Object, required: true },
@@ -8,9 +9,7 @@ defineProps({
 
 <template>
   <article class="project-card">
-    <div class="project-card-cover">
-      <span class="project-card-cover-label">PROJECT / {{ project.id.toUpperCase() }}</span>
-    </div>
+    <ProjectCover :project="project" />
 
     <div class="project-card-content">
       <div class="project-card-meta">
@@ -49,10 +48,15 @@ defineProps({
 </template>
 
 <style scoped>
+/* Spacing mengikuti skala 8px: padding 24, jarak antar elemen 8/16 (proximity),
+   body 14px, judul 20px, label kecil 12px (hierarki tipografi). */
 .project-card {
+  display: flex;
+  height: 100%; /* semua card di satu baris sama tinggi (consistency) */
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--pink-line);
-  border-radius: 17px;
+  border-radius: 16px;
   background: var(--white);
   transition:
     transform 0.25s,
@@ -66,60 +70,37 @@ defineProps({
   box-shadow: 0 12px 30px var(--pink-shadow);
 }
 
-.project-card-cover {
-  position: relative;
-  height: 170px;
-  overflow: hidden;
-  padding: 20px;
-  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
-}
-
-.project-card-cover::after {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  background-size: 28px 28px;
-  content: '';
-}
-
-.project-card-cover-label {
-  position: relative;
-  z-index: 1;
-  color: var(--white);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  overflow-wrap: anywhere;
-}
-
 .project-card-content {
-  padding: 23px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
 }
 
 .project-card-meta {
   display: flex;
+  width: 100%;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 10px;
+  gap: 8px;
+  font-size: 12px;
 }
 
 .project-card-title {
-  margin: 12px 0 8px;
-  font: 700 19px Manrope, sans-serif;
+  margin: 8px 0;
+  font: 700 20px / 1.3 Manrope, sans-serif;
   overflow-wrap: anywhere;
 }
 
+/* maks. 3 baris -> kurangi "noise" (heuristic 8), tinggi card tetap rata */
 .project-card-summary {
-  min-height: 42px;
   margin: 0;
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -127,17 +108,22 @@ defineProps({
 .project-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 17px 0;
+  gap: 8px;
+  margin: 16px 0 24px;
 }
 
 .project-card-tag {
-  padding: 6px 9px;
+  padding: 4px 8px;
   border: 1px solid var(--pink-line);
   border-radius: 6px;
   background: var(--pink-soft);
   color: var(--ink);
-  font-size: 10px;
+  font-size: 12px;
   overflow-wrap: anywhere;
+}
+
+/* tombol selalu di dasar card */
+.project-card-content > :last-child {
+  margin-top: auto;
 }
 </style>

@@ -59,15 +59,15 @@ const isRealLink = (url) =>
 <template>
   <div>
     <!-- CONTACT HERO -->
-    <section class="contact-hero container">
+    <section class="page-hero container">
 
       <!-- LEFT: TEXT -->
       <div class="contact-hero-content">
-        <span class="contact-eyebrow">LET'S CONNECT</span>
+        <span class="page-eyebrow">LET'S CONNECT</span>
 
-        <h1>Have an idea? Let's talk.</h1>
+        <h1 class="page-title">Have an idea? Let's talk.</h1>
 
-        <p>
+        <p class="page-lead">
           Get in touch with the members of Group 4 through
           the professional channels below.
         </p>
@@ -179,46 +179,11 @@ const isRealLink = (url) =>
 
 <style scoped>
 /* CONTACT HERO LAYOUT */
-.contact-hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 60px;
-  min-height: 390px;
-  padding-top: 65px;
-  padding-bottom: 65px;
-}
 
 /* LEFT CONTENT */
 .contact-hero-content {
   flex: 1;
   max-width: 680px;
-}
-
-.contact-eyebrow {
-  display: inline-block;
-  margin-bottom: 25px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: #17152d;
-}
-
-.contact-hero-content h1 {
-  margin: 0 0 22px;
-  font-size: clamp(42px, 5vw, 72px);
-  line-height: 1.1;
-  font-weight: 750;
-  letter-spacing: -2px;
-  color: #ad1bb5;
-}
-
-.contact-hero-content p {
-  max-width: 650px;
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.8;
-  color: #17152d;
 }
 
 /* RIGHT ANIMATION */
@@ -228,7 +193,7 @@ const isRealLink = (url) =>
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 260px;
+  min-height: 230px;
 }
 
 .phone-circle {
@@ -410,10 +375,6 @@ const isRealLink = (url) =>
 
 /* TABLET */
 @media (max-width: 768px) {
-  .contact-hero {
-    gap: 25px;
-    min-height: 330px;
-  }
 
   .contact-animation {
     flex-basis: 220px;
@@ -428,30 +389,10 @@ const isRealLink = (url) =>
     width: 80px;
     height: 80px;
   }
-
-  .contact-hero-content h1 {
-    font-size: 42px;
-  }
 }
 
 /* MOBILE */
 @media (max-width: 600px) {
-  .contact-hero {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    padding-top: 55px;
-    padding-bottom: 45px;
-    gap: 20px;
-  }
-
-  .contact-hero-content h1 {
-    font-size: 42px;
-  }
-
-  .contact-hero-content p {
-    font-size: 15px;
-  }
 
   .contact-animation {
     align-self: center;
