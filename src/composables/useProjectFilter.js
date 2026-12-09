@@ -4,14 +4,14 @@ import { useMembersStore } from '../stores/members'
 export const ALL_MEMBERS = 'all'
 export const ALL_CATEGORIES = 'All categories'
 
+const search = ref('')
+const memberFilter = ref(ALL_MEMBERS)
+const categoryFilter = ref(ALL_CATEGORIES)
+
 // State + logika pencarian dan filter Project Showcase.
 // `projectsSource` = array proyek (atau ref/getter) dari store, bukan import data langsung.
 export function useProjectFilter(projectsSource) {
   const membersStore = useMembersStore()
-
-  const search = ref('')
-  const memberFilter = ref(ALL_MEMBERS) // 'all' atau memberId (angka)
-  const categoryFilter = ref(ALL_CATEGORIES)
 
   const memberOptions = computed(() =>
     membersStore.members.map((member) => ({ value: member.id, label: member.name })),
