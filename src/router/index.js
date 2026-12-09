@@ -1,4 +1,3 @@
-
 import { createRouter, createWebHistory } from 'vue-router'
 import MainLayout from '../layouts/MainLayout.vue'
 
@@ -47,7 +46,7 @@ const router = createRouter({
         {
           path: 'project',
           name: 'projects',
-          component: ComingSoon,
+          component: () => import('../views/ProjectShowcase.vue'),
           meta: { title: 'Projects Showcase' },
         },
         {
