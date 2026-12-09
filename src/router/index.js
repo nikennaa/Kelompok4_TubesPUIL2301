@@ -50,6 +50,11 @@ const router = createRouter({
           meta: { title: 'Projects Showcase' },
         },
         {
+          path: 'project-showcase/:id',
+          name: 'project-detail',
+          component: () => import('../views/ProjectDetail.vue'),
+        },
+        {
           path: 'contact',
           name: 'contact',
           component: () => import('../views/Contact.vue'),

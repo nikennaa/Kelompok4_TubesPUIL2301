@@ -33,7 +33,7 @@ import AppButton from '../ui/AppButton.vue'
               </span>
             </div>
 
-            <AppButton :to="{ name: 'projects' }" size="sm">
+            <AppButton :to="{ name: 'project-detail', params: { id: project.id } }" size="sm">
               View Detail Project
               <span aria-hidden="true">↗</span>
             </AppButton>
