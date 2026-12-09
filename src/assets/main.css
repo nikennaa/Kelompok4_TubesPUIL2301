@@ -13,6 +13,4 @@
 @import './components.css'; /* 3. button dan komponen reusable */
 @import './home.css';       /* 4. halaman Home */
 @import './contact.css';    /* 5. halaman Contact */
-
-/* Aktifkan saat file-nya sudah diisi */
-/* @import './project-detail.css'; */
+@import './project-detail.css';

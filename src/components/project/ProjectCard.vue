@@ -27,9 +27,7 @@ defineProps({
         </span>
       </div>
 
-      <!-- Sementara menuju 'projects'; ganti ke { name: 'project-detail', params: { id: project.id } }
-           setelah route detail ada di main. -->
-      <AppButton :to="{ name: 'projects' }" size="sm">
+      <AppButton :to="{ name: 'project-detail', params: { id: project.id } }" size="sm">
         View Detail Project
         <svg
           width="15"
