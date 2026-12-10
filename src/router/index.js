@@ -53,6 +53,11 @@ const router = createRouter({
           component: () => import('../views/ProjectDetail.vue'),
         },
         {
+          path: 'project-showcase/:id/edit',
+          name: 'project-edit',
+          component: () => import('../views/ProjectEdit.vue'),
+        },
+        {
           path: 'contact',
           name: 'contact',
           component: () => import('../views/Contact.vue'),

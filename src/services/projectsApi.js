@@ -3,7 +3,7 @@
 //
 // - Base URL : dibaca dari .env  ->  VITE_API_URL=https://<id>.mockapi.io/api/v1
 //              (lihat .env.example; file .env tidak ikut di-commit)
-// - Endpoint : GET {VITE_API_URL}/projects
+// - Endpoint : GET {VITE_API_URL}/projects  dan  PUT {VITE_API_URL}/projects/:id (edit data)
 // - Catatan  : nama kolom di MockAPI sama persis dengan nama field JSON (Modul 6).
 //              "id" berisi slug (mis. "er-wedding") yang dipakai di URL dan data unggulan Home.
 // ============================================================
@@ -46,8 +46,8 @@ export function mapProject(raw) {
   }
 }
 
-// GET /projects
-export async function fetchProjects({ signal } = {}) {
+// Kirim request dengan batas waktu + terjemahan error (dipakai GET dan PUT)
+async function request(path, { signal, ...options } = {}) {
   const baseUrl = getBaseUrl()
   if (!baseUrl) {
     throw new ProjectsApiError(
@@ -67,7 +67,7 @@ export async function fetchProjects({ signal } = {}) {
 
   let response
   try {
-    response = await fetch(`${baseUrl}/projects`, { signal: controller.signal })
+    response = await fetch(`${baseUrl}${path}`, { ...options, signal: controller.signal })
   } catch (error) {
     if (error?.name === 'AbortError' && !timedOut) throw error
     throw new ProjectsApiError(
@@ -83,23 +83,38 @@ export async function fetchProjects({ signal } = {}) {
   if (!response.ok) {
     const message =
       response.status === 404
-        ? 'Data proyek tidak ditemukan di server (endpoint /projects belum ada).'
+        ? 'Data proyek tidak ditemukan di server (endpoint atau id proyek tidak ada).'
         : response.status === 429
           ? 'Terlalu banyak permintaan ke server. Coba lagi beberapa saat lagi.'
           : `Server mengembalikan error (status ${response.status}).`
     throw new ProjectsApiError(message, 'http', response.status)
   }
 
-  let data
   try {
-    data = await response.json()
+    return await response.json()
   } catch {
     throw new ProjectsApiError('Data proyek tidak valid.', 'invalid')
   }
+}
 
+// GET /projects
+export async function fetchProjects({ signal } = {}) {
+  const data = await request('/projects', { signal })
   if (!Array.isArray(data)) {
     throw new ProjectsApiError('Data proyek tidak valid.', 'invalid')
   }
-
   return data.map(mapProject)
+}
+
+// PUT /projects/:id  (id tidak bisa diubah; field lain yang dikirim akan diperbarui)
+export async function updateProject(id, fields) {
+  const data = await request(`/projects/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(fields),
+  })
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new ProjectsApiError('Data proyek tidak valid.', 'invalid')
+  }
+  return mapProject(data)
 }
