@@ -159,7 +159,7 @@ watch(projectId, () => {
 })
 
 watch(
-  () => membersStore.status,
+  () => membersStore.githubStatus,
   () => {
     failedAvatars.clear()
   },
@@ -167,7 +167,7 @@ watch(
 
 onMounted(() => {
   if (projectsStore.status === 'idle') projectsStore.fetchProjects()
-  if (membersStore.status === 'idle') membersStore.fetchProfiles()
+  if (membersStore.status === 'idle') membersStore.fetchMembers()
 })
 </script>
 

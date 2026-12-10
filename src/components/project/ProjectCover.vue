@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 // Cover card proyek.
 // - Ada dokumentasi (project.screenshots) -> foto tampil bergantian (crossfade).
 // - Tidak ada / semua gagal dimuat      -> cover gradient + label (seperti sebelumnya).
-// Berlaku otomatis untuk semua proyek di public/data/projects.json, termasuk yang ditambah nanti:
+// Berlaku otomatis untuk semua proyek dari MockAPI (resource /projects), termasuk yang ditambah nanti:
 // cukup isi "screenshots": [{ "src": "...", "caption": "..." }] pada proyek itu.
 const props = defineProps({
   project: { type: Object, required: true },

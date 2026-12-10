@@ -1,12 +1,29 @@
 <script setup>
-import { computed } from 'vue'
-import { homeMembers, homeProjects } from '../../data/home'
+import { computed, onMounted } from 'vue'
+import { useMembersStore } from '../../stores/members'
+import { useProjectsStore } from '../../stores/projects'
+import AppButton from '../ui/AppButton.vue'
 
-const memberNames = homeMembers.join(', ')
+// Ringkasan dihitung dari data API (MockAPI) lewat store, bukan dari array lokal.
+const membersStore = useMembersStore()
+const projectsStore = useProjectsStore()
+
+onMounted(() => {
+  if (membersStore.status === 'idle') membersStore.fetchMembers()
+  if (projectsStore.status === 'idle') projectsStore.fetchProjects()
+})
+
+const membersLoading = computed(() => ['idle', 'loading'].includes(membersStore.status))
+const projectsLoading = computed(() => ['idle', 'loading'].includes(projectsStore.status))
+
+// nama pendek: 'ALIFFIA HUMAIRA' -> 'ALIFFIA'
+const memberNames = computed(() =>
+  membersStore.members.map((member) => member.name.split(' ')[0].toUpperCase()).join(', '),
+)
 
 const categorySummary = computed(() => {
   const counts = {}
-  homeProjects.forEach((project) => {
+  projectsStore.projects.forEach((project) => {
     counts[project.category] = (counts[project.category] || 0) + 1
   })
 
@@ -26,14 +43,46 @@ const categorySummary = computed(() => {
       <div class="home-summary-grid">
         <div class="home-summary-item">
           <h3>Total Anggota Kelompok</h3>
-          <strong class="home-summary-number">{{ homeMembers.length }}</strong>
-          <p>{{ homeMembers.length }} anggota: {{ memberNames }}.</p>
+
+          <template v-if="membersLoading">
+            <strong class="home-summary-number">…</strong>
+            <p role="status">Memuat data anggota…</p>
+          </template>
+
+          <template v-else-if="membersStore.status === 'error'">
+            <strong class="home-summary-number">–</strong>
+            <p role="alert">{{ membersStore.errorMessage }}</p>
+            <AppButton variant="ghost" size="sm" @click="membersStore.fetchMembers({ force: true })">
+              Coba lagi
+            </AppButton>
+          </template>
+
+          <template v-else>
+            <strong class="home-summary-number">{{ membersStore.members.length }}</strong>
+            <p>{{ membersStore.members.length }} anggota: {{ memberNames }}.</p>
+          </template>
         </div>
 
         <div class="home-summary-item">
           <h3>Total Proyek</h3>
-          <strong class="home-summary-number">{{ homeProjects.length }}</strong>
-          <p>{{ homeProjects.length }} proyek dengan kategori: {{ categorySummary }}.</p>
+
+          <template v-if="projectsLoading">
+            <strong class="home-summary-number">…</strong>
+            <p role="status">Memuat data proyek…</p>
+          </template>
+
+          <template v-else-if="projectsStore.status === 'error'">
+            <strong class="home-summary-number">–</strong>
+            <p role="alert">{{ projectsStore.errorMessage }}</p>
+            <AppButton variant="ghost" size="sm" @click="projectsStore.fetchProjects({ force: true })">
+              Coba lagi
+            </AppButton>
+          </template>
+
+          <template v-else>
+            <strong class="home-summary-number">{{ projectsStore.projects.length }}</strong>
+            <p>{{ projectsStore.projects.length }} proyek dengan kategori: {{ categorySummary }}.</p>
+          </template>
         </div>
       </div>
     </div>

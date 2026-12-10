@@ -6,11 +6,12 @@ import MemberCard from '../components/team/MemberCard.vue'
 import AppButton from '../components/ui/AppButton.vue'
 
 const store = useMembersStore()
-const { status, members, failedCount, errorMessage } = storeToRefs(store)
+const { status, members, errorMessage, githubStatus, failedCount, githubErrorMessage } =
+  storeToRefs(store)
 
-// Ambil profil dari GitHub REST API saat halaman dibuka (hasilnya di-cache 15 menit)
+// Ambil anggota dari MockAPI, lalu profil GitHub (hasil GitHub di-cache 15 menit)
 onMounted(() => {
-  if (status.value === 'idle') store.fetchProfiles()
+  if (status.value === 'idle') store.fetchMembers()
 })
 </script>
 
@@ -32,23 +33,41 @@ onMounted(() => {
 
     <section class="about-section container">
 
-      <!-- Kondisi data API: loading / error / sebagian gagal. Kartu selalu tampil (fallback data lokal). -->
-      <p v-if="status === 'loading'" class="about-status" role="status">
-        Memuat profil dari GitHub…
+      <!-- 1) Data anggota dari MockAPI: loading / error / kosong -->
+      <p v-if="status === 'idle' || status === 'loading'" class="about-status" role="status">
+        Memuat data anggota…
       </p>
 
       <div v-else-if="status === 'error'" class="about-status about-status--error" role="alert">
-        <span>{{ errorMessage }} Menampilkan data lokal.</span>
-        <AppButton variant="ghost" size="sm" @click="store.fetchProfiles({ force: true })">
+        <span>{{ errorMessage }}</span>
+        <AppButton variant="ghost" size="sm" @click="store.fetchMembers({ force: true })">
           Coba lagi
         </AppButton>
       </div>
 
-      <p v-else-if="status === 'success' && failedCount > 0" class="about-status" role="status">
-        {{ failedCount }} profil gagal diambil dari GitHub dan memakai data lokal.
+      <p v-else-if="status === 'empty'" class="about-status" role="status">
+        Belum ada data anggota.
       </p>
 
-      <div class="about-grid" :aria-busy="status === 'loading'">
+      <!-- 2) Profil GitHub (avatar, bio): kartu tetap tampil dari data MockAPI bila gagal -->
+      <template v-else>
+        <p v-if="githubStatus === 'loading'" class="about-status" role="status">
+          Memuat profil dari GitHub…
+        </p>
+
+        <div v-else-if="githubStatus === 'error'" class="about-status about-status--error" role="alert">
+          <span>{{ githubErrorMessage }} Menampilkan data dari MockAPI.</span>
+          <AppButton variant="ghost" size="sm" @click="store.fetchGithubProfiles({ force: true })">
+            Coba lagi
+          </AppButton>
+        </div>
+
+        <p v-else-if="githubStatus === 'success' && failedCount > 0" class="about-status" role="status">
+          {{ failedCount }} profil gagal diambil dari GitHub dan memakai data dari MockAPI.
+        </p>
+      </template>
+
+      <div class="about-grid" :aria-busy="status === 'loading' || githubStatus === 'loading'">
         <MemberCard v-for="member in members" :key="member.id" :member="member" />
       </div>
     </section>

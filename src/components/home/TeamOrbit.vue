@@ -7,7 +7,7 @@ import { useMembersStore } from '../../stores/members'
 const store = useMembersStore()
 
 onMounted(() => {
-  if (store.status === 'idle') store.fetchProfiles()
+  if (store.status === 'idle') store.fetchMembers()
 })
 
 const total = computed(() => store.members.length)

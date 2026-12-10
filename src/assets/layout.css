@@ -276,22 +276,6 @@
   letter-spacing: 0.04em;
 }
 
-/* ---------- Placeholder halaman yang belum dikerjakan (ComingSoon.vue) ---------- */
-.coming-soon {
-  padding-block: 120px;
-  text-align: center;
-}
-
-.coming-soon h1 {
-  margin: 0 0 12px;
-  color: var(--pink);
-  font: 800 clamp(32px, 4vw, 48px) Manrope, sans-serif;
-}
-
-.coming-soon p {
-  margin: 0;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .nav-links {

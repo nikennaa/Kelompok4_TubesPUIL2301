@@ -6,7 +6,7 @@ import ProjectCard from '../project/ProjectCard.vue'
 import AppButton from '../ui/AppButton.vue'
 
 // Memakai ProjectCard & data yang sama dengan halaman Projects Showcase
-// (public/data/projects.json), jadi tampilan dan cover foto selalu konsisten.
+// (MockAPI lewat stores/projects.js), jadi tampilan dan cover foto selalu konsisten.
 const store = useProjectsStore()
 
 onMounted(() => {

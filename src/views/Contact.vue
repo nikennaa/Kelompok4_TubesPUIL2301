@@ -8,10 +8,10 @@ import SocialIcon from '../components/ui/SocialIcon.vue'
 
 const route = useRoute()
 const store = useMembersStore()
-const { members, status } = storeToRefs(store)
+const { members, status, errorMessage } = storeToRefs(store)
 
 onMounted(() => {
-  if (status.value === 'idle') store.fetchProfiles()
+  if (status.value === 'idle') store.fetchMembers()
   nextTick(scrollToActive)
 })
 
@@ -99,6 +99,22 @@ const isRealLink = (url) =>
 
     <!-- CONTACT MEMBERS -->
     <section class="contact-section container">
+      <!-- Status data anggota dari MockAPI -->
+      <p v-if="status === 'idle' || status === 'loading'" class="contact-status" role="status">
+        Memuat data anggota…
+      </p>
+
+      <div v-else-if="status === 'error'" class="contact-status contact-status--error" role="alert">
+        <span>{{ errorMessage }}</span>
+        <button type="button" class="contact-status-retry" @click="store.fetchMembers({ force: true })">
+          Coba lagi
+        </button>
+      </div>
+
+      <p v-else-if="status === 'empty'" class="contact-status" role="status">
+        Belum ada data anggota.
+      </p>
+
       <div class="contact-grid">
 
         <article
@@ -271,6 +287,29 @@ const isRealLink = (url) =>
 }
 
 /* CONTACT SECTION */
+.contact-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  font-size: 13px;
+}
+
+.contact-status--error {
+  padding: 12px 16px;
+  border: 1px dashed var(--pink);
+  border-radius: 12px;
+}
+
+.contact-status-retry {
+  border: 0;
+  background: none;
+  color: var(--pink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .contact-section {
   padding-block: 30px 80px;
 }

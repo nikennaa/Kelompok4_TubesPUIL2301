@@ -4,7 +4,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 // Carousel dokumentasi (gaya "match & move"): foto aktif besar di tengah,
 // foto lain mengecil di kiri-kanan, semuanya bergeser mulus setiap beberapa detik.
 // Setiap foto adalah link ke detail proyeknya.
-// Sumber: project.screenshots di public/data/projects.json (proyek baru ikut otomatis).
+// Sumber: project.screenshots dari MockAPI (resource /projects) (proyek baru ikut otomatis).
 const props = defineProps({
   projects: { type: Array, default: () => [] },
   interval: { type: Number, default: 2800 },
