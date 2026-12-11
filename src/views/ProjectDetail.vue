@@ -468,14 +468,6 @@ onMounted(() => {
           <p v-else class="detail-empty-note">No contributors listed.</p>
         </section>
 
-        <AppButton
-          :to="{ name: 'project-edit', params: { id: project.id } }"
-          size="sm"
-          class="detail-edit-button"
-        >
-          Edit data proyek
-        </AppButton>
-
         <div v-if="project.repoUrl || project.demoUrl" class="detail-project-links">
           <a
             v-if="project.repoUrl"

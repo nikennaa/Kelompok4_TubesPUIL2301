@@ -53,7 +53,8 @@ const router = createRouter({
           component: () => import('../views/ProjectDetail.vue'),
         },
         {
-          path: 'project-showcase/:id/edit',
+          // Tidak ada tombol/tautan menuju halaman ini; hanya bisa dibuka lewat URL langsung.
+          path: 'project-showcase/:id/edit-1',
           name: 'project-edit',
           component: () => import('../views/ProjectEdit.vue'),
         },
