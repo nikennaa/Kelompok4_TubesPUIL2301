@@ -15,22 +15,6 @@ onMounted(() => {
 
 const membersLoading = computed(() => ['idle', 'loading'].includes(membersStore.status))
 const projectsLoading = computed(() => ['idle', 'loading'].includes(projectsStore.status))
-
-// nama pendek: 'ALIFFIA HUMAIRA' -> 'ALIFFIA'
-const memberNames = computed(() =>
-  membersStore.members.map((member) => member.name.split(' ')[0].toUpperCase()).join(', '),
-)
-
-const categorySummary = computed(() => {
-  const counts = {}
-  projectsStore.projects.forEach((project) => {
-    counts[project.category] = (counts[project.category] || 0) + 1
-  })
-
-  return Object.entries(counts)
-    .map(([category, total]) => `${category} (${total})`)
-    .join(', ')
-})
 </script>
 
 <template>
@@ -59,7 +43,10 @@ const categorySummary = computed(() => {
 
           <template v-else>
             <strong class="home-summary-number">{{ membersStore.members.length }}</strong>
-            <p>{{ membersStore.members.length }} anggota: {{ memberNames }}.</p>
+            <AppButton :to="{ name: 'about' }" size="sm">
+              Lihat Anggota Tim
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </AppButton>
           </template>
         </div>
 
@@ -81,7 +68,10 @@ const categorySummary = computed(() => {
 
           <template v-else>
             <strong class="home-summary-number">{{ projectsStore.projects.length }}</strong>
-            <p>{{ projectsStore.projects.length }} proyek dengan kategori: {{ categorySummary }}.</p>
+            <AppButton :to="{ name: 'projects' }" size="sm">
+              Lihat Semua Proyek
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </AppButton>
           </template>
         </div>
       </div>

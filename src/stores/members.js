@@ -1,6 +1,11 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { fetchMembersData } from '../services/membersApi'
+import {
+  createMember as createMemberApi,
+  deleteMember as deleteMemberApi,
+  fetchMembersData,
+  updateMember as updateMemberApi,
+} from '../services/membersApi'
 import { fetchGithubUser, mapGithubUser } from '../services/githubApi'
 
 // Store anggota tim. Dua sumber API:
@@ -100,8 +105,42 @@ export const useMembersStore = defineStore('members', () => {
     fetchGithubProfiles({ force })
   }
 
+  // Data asli dari MockAPI (tanpa gabungan GitHub) -> dipakai form Kelola Anggota
+  function getRawById(id) {
+    return baseMembers.value.find((member) => member.id === Number(id)) ?? null
+  }
+
+  // Tambah anggota -> POST ke MockAPI, lalu masukkan ke store
+  async function createMember(fields) {
+    const saved = await createMemberApi(fields)
+    baseMembers.value = [...baseMembers.value, saved].sort((a, b) => a.id - b.id)
+    status.value = 'success'
+    fetchGithubProfiles()
+    return saved
+  }
+
+  // Edit anggota -> PUT ke MockAPI, lalu perbarui store
+  async function updateMember(id, fields) {
+    const saved = await updateMemberApi(id, fields)
+    baseMembers.value = baseMembers.value.map((member) => (member.id === saved.id ? saved : member))
+    fetchGithubProfiles()
+    return saved
+  }
+
+  // Hapus anggota -> DELETE ke MockAPI, lalu keluarkan dari store
+  async function deleteMember(id) {
+    await deleteMemberApi(id)
+    baseMembers.value = baseMembers.value.filter((member) => member.id !== Number(id))
+    if (baseMembers.value.length === 0) status.value = 'empty'
+  }
+
   return {
     status,
+    baseMembers,
+    getRawById,
+    createMember,
+    updateMember,
+    deleteMember,
     errorMessage,
     members,
     githubStatus,

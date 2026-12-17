@@ -52,11 +52,39 @@ const router = createRouter({
           name: 'project-detail',
           component: () => import('../views/ProjectDetail.vue'),
         },
+        // ---------- Kelola Proyek (CRUD MockAPI /projects) ----------
         {
-          // Tidak ada tombol/tautan menuju halaman ini; hanya bisa dibuka lewat URL langsung.
-          path: 'project-showcase/:id/edit-1',
-          name: 'project-edit',
+          path: 'project/kelola',
+          name: 'project-manage',
+          component: () => import('../views/ProjectManage.vue'),
+        },
+        {
+          path: 'project/kelola/tambah',
+          name: 'project-create',
           component: () => import('../views/ProjectEdit.vue'),
+        },
+        {
+          path: 'project/kelola/:id/edit',
+          name: 'project-edit',
+          // alamat lama tetap bisa dibuka
+          alias: 'project-showcase/:id/edit-1',
+          component: () => import('../views/ProjectEdit.vue'),
+        },
+        // ---------- Kelola Anggota (CRUD MockAPI /members) ----------
+        {
+          path: 'about/kelola',
+          name: 'member-manage',
+          component: () => import('../views/MemberManage.vue'),
+        },
+        {
+          path: 'about/kelola/tambah',
+          name: 'member-create',
+          component: () => import('../views/MemberForm.vue'),
+        },
+        {
+          path: 'about/kelola/:id/edit',
+          name: 'member-edit',
+          component: () => import('../views/MemberForm.vue'),
         },
         {
           path: 'contact',

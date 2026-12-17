@@ -23,11 +23,21 @@ const isError = computed(() => store.status === 'error')
 <template>
   <section class="home-section home-section--tint">
     <div class="container">
-      <header class="home-section-heading">
-        <h2>Projects Highlight</h2>
-        <h3>Featured Projects</h3>
-        <p>Tiga proyek pilihan yang menjadi bagian dari perjalanan kami.</p>
-      </header>
+      <div class="home-project-head">
+        <header class="home-section-heading">
+          <h2>Projects Highlight</h2>
+          <h3>Featured Projects</h3>
+          <p>Tiga proyek pilihan yang menjadi bagian dari perjalanan kami.</p>
+        </header>
+
+        <AppButton :to="{ name: 'projects' }" size="sm" class="home-project-more">
+          Lihat selengkapnya
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </AppButton>
+      </div>
 
       <div v-if="isLoading" class="home-project-grid" role="status" aria-label="Memuat proyek">
         <div v-for="n in 3" :key="n" class="home-project-skeleton" aria-hidden="true"></div>
@@ -46,6 +56,23 @@ const isError = computed(() => store.status === 'error')
 </template>
 
 <style scoped>
+.home-project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 36px;
+}
+
+.home-project-head .home-section-heading {
+  margin-bottom: 0;
+}
+
+.home-project-more {
+  flex-shrink: 0;
+}
+
 /* grid 12 kolom: 3 card (masing-masing 4 kolom), gap 24px */
 .home-project-grid {
   display: grid;

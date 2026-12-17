@@ -14,3 +14,4 @@
 @import './home.css';       /* 4. halaman Home */
 @import './contact.css';    /* 5. halaman Contact */
 @import './project-detail.css';
+@import './manage.css';         /* 7. halaman Kelola Proyek & Kelola Anggota */

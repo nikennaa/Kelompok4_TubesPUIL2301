@@ -1,6 +1,11 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { fetchProjects as fetchProjectsApi, updateProject as updateProjectApi } from '../services/projectsApi'
+import {
+  createProject as createProjectApi,
+  deleteProject as deleteProjectApi,
+  fetchProjects as fetchProjectsApi,
+  updateProject as updateProjectApi,
+} from '../services/projectsApi'
 
 export const useProjectsStore = defineStore('projects', () => {
   const status = ref('idle') // 'idle' | 'loading' | 'success' | 'error'
@@ -37,5 +42,28 @@ export const useProjectsStore = defineStore('projects', () => {
     return saved
   }
 
-  return { status, errorMessage, projects, categories, getById, fetchProjects, updateProject }
+  // Tambah proyek -> POST ke MockAPI, lalu masukkan ke store
+  async function createProject(fields) {
+    const saved = await createProjectApi(fields)
+    projects.value.push(saved)
+    return saved
+  }
+
+  // Hapus proyek -> DELETE ke MockAPI, lalu keluarkan dari store
+  async function deleteProject(id) {
+    await deleteProjectApi(id)
+    projects.value = projects.value.filter((project) => project.id !== id)
+  }
+
+  return {
+    status,
+    errorMessage,
+    projects,
+    categories,
+    getById,
+    fetchProjects,
+    createProject,
+    updateProject,
+    deleteProject,
+  }
 })

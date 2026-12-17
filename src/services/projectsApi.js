@@ -3,9 +3,15 @@
 //
 // - Base URL : dibaca dari .env  ->  VITE_API_URL=https://<id>.mockapi.io/api/v1
 //              (lihat .env.example; file .env tidak ikut di-commit)
-// - Endpoint : GET {VITE_API_URL}/projects  dan  PUT {VITE_API_URL}/projects/:id (edit data)
+// - Endpoint : GET    {VITE_API_URL}/projects       (daftar proyek)
+//              POST   {VITE_API_URL}/projects       (tambah proyek)
+//              PUT    {VITE_API_URL}/projects/:id   (edit proyek)
+//              DELETE {VITE_API_URL}/projects/:id   (hapus proyek)
 // - Catatan  : nama kolom di MockAPI sama persis dengan nama field JSON (Modul 6).
 //              "id" berisi slug (mis. "er-wedding") yang dipakai di URL dan data unggulan Home.
+//              Proyek baru (POST) mendapat id otomatis dari MockAPI (angka), karena MockAPI
+//              mengabaikan id yang dikirim. Semua field harus dikirim saat POST, sebab field
+//              yang kosong akan diisi nilai contoh oleh MockAPI.
 // ============================================================
 
 const REQUEST_TIMEOUT_MS = 10000
@@ -117,4 +123,22 @@ export async function updateProject(id, fields) {
     throw new ProjectsApiError('Data proyek tidak valid.', 'invalid')
   }
   return mapProject(data)
+}
+
+// POST /projects  (id dibuat otomatis oleh MockAPI)
+export async function createProject(fields) {
+  const data = await request('/projects', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(fields),
+  })
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new ProjectsApiError('Data proyek tidak valid.', 'invalid')
+  }
+  return mapProject(data)
+}
+
+// DELETE /projects/:id
+export async function deleteProject(id) {
+  await request(`/projects/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }

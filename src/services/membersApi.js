@@ -2,7 +2,12 @@
 // Layanan data anggota  ->  MockAPI (https://mockapi.io)
 //
 // - Base URL : VITE_API_URL di .env (sama dengan projectsApi.js)
-// - Endpoint : GET {VITE_API_URL}/members
+// - Endpoint : GET    {VITE_API_URL}/members       (daftar anggota)
+//              POST   {VITE_API_URL}/members       (tambah anggota)
+//              PUT    {VITE_API_URL}/members/:id   (edit anggota)
+//              DELETE {VITE_API_URL}/members/:id   (hapus anggota)
+// - Field    : id, name, githubUsername, role, skills[], bio, github, email, linkedin
+//              (sama persis dengan kolom resource "members" di MockAPI)
 // - Catatan  : "id" MockAPI ("1".."6") dipakai langsung sebagai id anggota, karena
 //              proyek merujuk anggota lewat memberIds.
 // - Avatar, nama lengkap, dan bio terbaru tetap datang dari GitHub (services/githubApi.js).
@@ -41,8 +46,8 @@ export function mapMember(raw) {
   }
 }
 
-// GET /members
-export async function fetchMembersData({ signal } = {}) {
+// Kirim request dengan batas waktu + terjemahan error (dipakai GET, POST, PUT, DELETE)
+async function request(path, { signal, ...options } = {}) {
   const baseUrl = getBaseUrl()
   if (!baseUrl) {
     throw new MembersApiError(
@@ -61,7 +66,7 @@ export async function fetchMembersData({ signal } = {}) {
 
   let response
   try {
-    response = await fetch(`${baseUrl}/members`, { signal: controller.signal })
+    response = await fetch(`${baseUrl}${path}`, { ...options, signal: controller.signal })
   } catch (error) {
     if (error?.name === 'AbortError' && !timedOut) throw error
     throw new MembersApiError(
@@ -77,23 +82,53 @@ export async function fetchMembersData({ signal } = {}) {
   if (!response.ok) {
     const message =
       response.status === 404
-        ? 'Data anggota tidak ditemukan di server (endpoint /members belum ada).'
+        ? 'Data anggota tidak ditemukan di server (endpoint atau id anggota tidak ada).'
         : response.status === 429
           ? 'Terlalu banyak permintaan ke server. Coba lagi beberapa saat lagi.'
           : `Server mengembalikan error (status ${response.status}).`
     throw new MembersApiError(message, 'http', response.status)
   }
 
-  let data
   try {
-    data = await response.json()
+    return await response.json()
   } catch {
     throw new MembersApiError('Data anggota tidak valid.', 'invalid')
   }
+}
 
+function toMember(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new MembersApiError('Data anggota tidak valid.', 'invalid')
+  }
+  return mapMember(data)
+}
+
+const jsonBody = (method, fields) => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(fields),
+})
+
+// GET /members
+export async function fetchMembersData({ signal } = {}) {
+  const data = await request('/members', { signal })
   if (!Array.isArray(data)) {
     throw new MembersApiError('Data anggota tidak valid.', 'invalid')
   }
-
   return data.map(mapMember).sort((a, b) => a.id - b.id)
+}
+
+// POST /members  (id dibuat otomatis oleh MockAPI)
+export async function createMember(fields) {
+  return toMember(await request('/members', jsonBody('POST', fields)))
+}
+
+// PUT /members/:id
+export async function updateMember(id, fields) {
+  return toMember(await request(`/members/${encodeURIComponent(id)}`, jsonBody('PUT', fields)))
+}
+
+// DELETE /members/:id
+export async function deleteMember(id) {
+  await request(`/members/${encodeURIComponent(id)}`, { method: 'DELETE' })
 }

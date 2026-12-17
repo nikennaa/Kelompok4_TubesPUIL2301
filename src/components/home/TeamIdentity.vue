@@ -1,6 +1,18 @@
 <script setup>
+import { computed } from 'vue'
+import { useMembersStore } from '../../stores/members'
 import AppButton from '../ui/AppButton.vue'
 import TeamOrbit from './TeamOrbit.vue'
+
+// Jumlah anggota ikut data MockAPI (Kelola Anggota), bukan angka tetap.
+// Store di-fetch oleh TeamOrbit/TeamSummary di halaman yang sama.
+const membersStore = useMembersStore()
+const NUMBER_WORDS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh']
+const memberCount = computed(() => {
+  const total = membersStore.members.length
+  if (!total) return 'enam' // sebelum data termuat
+  return NUMBER_WORDS[total] ?? String(total)
+})
 </script>
 
 <template>
@@ -9,8 +21,8 @@ import TeamOrbit from './TeamOrbit.vue'
       <h1 class="home-chapter-title">Halo semua, kami</h1>
       <h3 class="home-subchapter-title">KELOMPOK 4-SAGE2301</h3>
       <p class="home-identity-description">
-        Kelompok 4 merupakan tim kolaboratif beranggotakan enam mahasiswa yang merancang dan
-        mengembangkan berbagai proyek digital—mulai dari aplikasi web, sistem desain antarmuka,
+        Kelompok 4 merupakan tim kolaboratif beranggotakan {{ memberCount }} mahasiswa yang merancang dan
+        mengembangkan berbagai proyek digital, mulai dari aplikasi web, sistem desain antarmuka,
         hingga portal analitik.
       </p>
 
