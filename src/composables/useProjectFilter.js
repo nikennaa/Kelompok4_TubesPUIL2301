@@ -26,9 +26,16 @@ export function useProjectFilter(projectsSource) {
     const keyword = search.value.trim().replace(/\s+/g, ' ').toLowerCase()
 
     return toValue(projectsSource).filter((project) => {
-      const matchesSearch = `${project.title} ${project.summary}`.toLowerCase().includes(keyword)
+      // kata kunci dicari di judul, ringkasan, kategori, dan teknologi (mis. "Kotlin")
+      const haystack = [project.title, project.summary, project.category, ...project.technologies]
+        .join(' ')
+        .replace(/\s+/g, ' ')
+        .toLowerCase()
+      const matchesSearch = haystack.includes(keyword)
+      // memberIds dari API bisa berupa angka (2) atau string ("2") -> bandingkan sebagai angka
       const matchesMember =
-        memberFilter.value === ALL_MEMBERS || project.memberIds.includes(memberFilter.value)
+        memberFilter.value === ALL_MEMBERS ||
+        project.memberIds.some((id) => Number(id) === Number(memberFilter.value))
       const matchesCategory =
         categoryFilter.value === ALL_CATEGORIES || project.category === categoryFilter.value
 

@@ -1,12 +1,14 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useProjectsStore } from '../stores/projects'
+import { useMembersStore } from '../stores/members'
 import { useProjectFilter } from '../composables/useProjectFilter'
 import ProjectCard from '../components/project/ProjectCard.vue'
 import ProjectSpotlight from '../components/project/ProjectSpotlight.vue'
 import AppButton from '../components/ui/AppButton.vue'
 
 const store = useProjectsStore()
+const membersStore = useMembersStore()
 
 const {
   search,
@@ -28,6 +30,8 @@ const isFilteredEmpty = computed(
 
 onMounted(() => {
   if (store.status === 'idle') store.fetchProjects()
+  // opsi filter kontributor berasal dari data anggota -> muat juga saat /project dibuka langsung
+  if (membersStore.status === 'idle') membersStore.fetchMembers()
 })
 </script>
 
@@ -66,8 +70,8 @@ onMounted(() => {
           <input
             v-model="search"
             type="search"
-            placeholder="Cari proyek..."
-            aria-label="Search projects"
+            placeholder="Cari judul proyek atau teknologi..."
+            aria-label="Cari judul proyek atau teknologi"
             :disabled="isLoading"
           />
         </label>

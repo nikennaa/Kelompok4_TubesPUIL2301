@@ -101,18 +101,6 @@ export function fetchGithubUser(username, options) {
   return request(`/users/${encodeURIComponent(username)}`, options)
 }
 
-// Avatar GitHub default berukuran kecil; minta 600px supaya tajam di foto kartu yang besar
-function largeAvatar(url) {
-  if (!url) return null
-  try {
-    const parsed = new URL(url)
-    parsed.searchParams.set('s', '600')
-    return parsed.toString()
-  } catch {
-    return url
-  }
-}
-
 // Ambil hanya field yang dibutuhkan UI (nama field GitHub -> nama field kita)
 export function mapGithubUser(raw) {
   return {
@@ -120,7 +108,8 @@ export function mapGithubUser(raw) {
     // nama lengkap di profil GitHub; kosong bila belum diisi (store memakai nama lokal)
     name: raw.name ? raw.name.trim() : '',
     bio: raw.bio ? raw.bio.trim() : '',
-    avatarUrl: largeAvatar(raw.avatar_url),
+    // dipakai apa adanya (sama persis dengan avatar_url dari GitHub)
+    avatarUrl: raw.avatar_url || null,
     profileUrl: raw.html_url,
   }
 }

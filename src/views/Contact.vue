@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import { useMembersStore } from '../stores/members'
 import SocialIcon from '../components/ui/SocialIcon.vue'
+import { toMailto, toSafeUrl } from '../utils/safeLink'
 
 const route = useRoute()
 const store = useMembersStore()
@@ -52,8 +53,13 @@ const failedAvatars = reactive({})
 const displayName = (m) => m.shortName || m.name
 const initial = (m) => (displayName(m) || '?').charAt(0).toUpperCase()
 
-const isRealLink = (url) =>
-  typeof url === 'string' && url.trim() !== '' && url.trim() !== '#'
+// Link kontak divalidasi dulu: hanya http(s) dan email yang valid yang ditampilkan,
+// skema berbahaya seperti javascript: tidak pernah dirender (lihat utils/safeLink.js)
+const links = (m) => ({
+  github: toSafeUrl(m.githubUrl),
+  email: toMailto(m.email),
+  linkedin: toSafeUrl(m.linkedin),
+})
 </script>
 
 <template>
@@ -152,8 +158,8 @@ const isRealLink = (url) =>
           <div class="contact-actions">
 
             <a
-              v-if="isRealLink(member.githubUrl)"
-              :href="member.githubUrl"
+              v-if="links(member).github"
+              :href="links(member).github"
               target="_blank"
               rel="noopener"
               :aria-label="`GitHub ${displayName(member)}`"
@@ -164,8 +170,8 @@ const isRealLink = (url) =>
             </a>
 
             <a
-              v-if="isRealLink(member.email)"
-              :href="`mailto:${member.email}`"
+              v-if="links(member).email"
+              :href="links(member).email"
               :aria-label="`Email ${displayName(member)}`"
             >
               <SocialIcon name="mail" />
@@ -174,8 +180,8 @@ const isRealLink = (url) =>
             </a>
 
             <a
-              v-if="isRealLink(member.linkedin)"
-              :href="member.linkedin"
+              v-if="links(member).linkedin"
+              :href="links(member).linkedin"
               target="_blank"
               rel="noopener"
               :aria-label="`LinkedIn ${displayName(member)}`"

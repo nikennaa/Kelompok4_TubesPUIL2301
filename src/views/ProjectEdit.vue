@@ -12,6 +12,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppButton from '../components/ui/AppButton.vue'
 import { useMembersStore } from '../stores/members'
 import { useProjectsStore } from '../stores/projects'
+import { splitUnique } from '../utils/list'
 
 const route = useRoute()
 const router = useRouter()
@@ -22,10 +23,12 @@ const isCreate = computed(() => route.name === 'project-create')
 const projectId = computed(() => String(route.params.id ?? ''))
 const project = computed(() => (isCreate.value ? null : projectsStore.getById(projectId.value)))
 
+// Form TAMBAH tidak butuh daftar proyek, jadi tetap tampil walau GET /projects
+// masih memuat atau gagal. Status loading/error hanya menahan form EDIT.
 const isLoading = computed(
-  () => projectsStore.status === 'idle' || projectsStore.status === 'loading',
+  () => !isCreate.value && ['idle', 'loading'].includes(projectsStore.status),
 )
-const isError = computed(() => projectsStore.status === 'error')
+const isError = computed(() => !isCreate.value && projectsStore.status === 'error')
 const isNotFound = computed(
   () => !isCreate.value && projectsStore.status === 'success' && !project.value,
 )
@@ -96,10 +99,7 @@ function buildPayload() {
     title: form.title.trim(),
     summary: form.summary.trim(),
     category: form.category.trim(),
-    technologies: form.technologies
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean),
+    technologies: splitUnique(form.technologies), // "Vue.js, Vue.js" -> ['Vue.js']
     memberIds,
     background: form.background.trim(),
     goals: form.goals.trim(),

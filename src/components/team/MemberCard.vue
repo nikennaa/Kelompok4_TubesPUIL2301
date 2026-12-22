@@ -7,7 +7,8 @@ const props = defineProps({
   member: { type: Object, required: true },
 })
 
-// Jika foto gagal dimuat, kembali ke placeholder inisial
+// Jika foto gagal dimuat, tampilkan placeholder inisial. Elemen <img> tetap ada di DOM
+// (hanya disembunyikan) supaya src avatar GitHub tetap bisa diperiksa.
 const photoFailed = ref(false)
 watch(
   () => props.member.avatarUrl,
@@ -21,13 +22,21 @@ watch(
   <article class="member-card">
     <div class="member-photo">
       <img
-        v-if="member.avatarUrl && !photoFailed"
+        v-if="member.avatarUrl"
+        v-show="!photoFailed"
+        class="member-avatar"
         :src="member.avatarUrl"
         :alt="`Foto profil GitHub ${member.name}`"
         loading="lazy"
         @error="photoFailed = true"
       />
-      <span v-else class="member-initial" aria-hidden="true">{{ member.name.charAt(0) }}</span>
+      <span
+        v-if="!member.avatarUrl || photoFailed"
+        class="member-initial"
+        aria-hidden="true"
+      >
+        {{ member.name.charAt(0) }}
+      </span>
     </div>
 
     <div class="member-body">
