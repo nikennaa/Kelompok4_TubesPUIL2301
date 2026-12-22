@@ -5,12 +5,15 @@ import AppButton from '../ui/AppButton.vue'
 import TeamOrbit from './TeamOrbit.vue'
 
 // Jumlah anggota ikut data MockAPI (Kelola Anggota), bukan angka tetap.
+//   success -> jumlah anggota dalam kata (mis. "enam"); empty (API mengembalikan []) -> "nol"
+//   loading / error -> belum ada angka pasti, jadi tidak menebak angka ("beberapa")
 // Store di-fetch oleh TeamOrbit/TeamSummary di halaman yang sama.
 const membersStore = useMembersStore()
 const NUMBER_WORDS = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh']
 const memberCount = computed(() => {
+  if (membersStore.status === 'empty') return NUMBER_WORDS[0]
+  if (membersStore.status !== 'success') return 'beberapa'
   const total = membersStore.members.length
-  if (!total) return 'enam' // sebelum data termuat
   return NUMBER_WORDS[total] ?? String(total)
 })
 </script>

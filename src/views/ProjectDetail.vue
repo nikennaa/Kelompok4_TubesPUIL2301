@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppButton from '../components/ui/AppButton.vue'
 import { useMembersStore } from '../stores/members'
 import { useProjectsStore } from '../stores/projects'
+import { toSafeUrl } from '../utils/safeLink'
 
 const route = useRoute()
 const router = useRouter()
@@ -169,6 +170,10 @@ onMounted(() => {
   if (projectsStore.status === 'idle') projectsStore.fetchProjects()
   if (membersStore.status === 'idle') membersStore.fetchMembers()
 })
+
+// Link repo/demo bisa diubah lewat Kelola Proyek -> hanya http(s) yang dipasang
+const repoLink = computed(() => toSafeUrl(project.value?.repoUrl))
+const demoLink = computed(() => toSafeUrl(project.value?.demoUrl))
 </script>
 
 <template>
@@ -468,10 +473,10 @@ onMounted(() => {
           <p v-else class="detail-empty-note">No contributors listed.</p>
         </section>
 
-        <div v-if="project.repoUrl || project.demoUrl" class="detail-project-links">
+        <div v-if="repoLink || demoLink" class="detail-project-links">
           <a
-            v-if="project.repoUrl"
-            :href="project.repoUrl"
+            v-if="repoLink"
+            :href="repoLink"
             class="button detail-action-button"
             target="_blank"
             rel="noopener"
@@ -494,8 +499,8 @@ onMounted(() => {
           </a>
 
           <a
-            v-if="project.demoUrl"
-            :href="project.demoUrl"
+            v-if="demoLink"
+            :href="demoLink"
             class="button button-ghost detail-action-button"
             target="_blank"
             rel="noopener"

@@ -8,6 +8,8 @@ import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import AppButton from '../components/ui/AppButton.vue'
 import { useMembersStore } from '../stores/members'
+import { splitUnique } from '../utils/list'
+import { toMailto, toSafeUrl } from '../utils/safeLink'
 
 const route = useRoute()
 const router = useRouter()
@@ -16,8 +18,10 @@ const store = useMembersStore()
 const isCreate = computed(() => route.name === 'member-create')
 const member = computed(() => (isCreate.value ? null : store.getRawById(route.params.id)))
 
-const isLoading = computed(() => ['idle', 'loading'].includes(store.status))
-const isError = computed(() => store.status === 'error')
+// Form TAMBAH tidak butuh data anggota yang sudah ada, jadi tetap tampil walau GET /members
+// masih memuat atau gagal. Status loading/error hanya menahan form EDIT.
+const isLoading = computed(() => !isCreate.value && ['idle', 'loading'].includes(store.status))
+const isError = computed(() => !isCreate.value && store.status === 'error')
 const isNotFound = computed(
   () => !isCreate.value && ['success', 'empty'].includes(store.status) && !member.value,
 )
@@ -46,9 +50,10 @@ function fillForm() {
   form.role = current.role
   form.skills = current.skills.join(', ')
   form.bio = current.bio
-  form.github = current.github
+  // link dirapikan jadi https://... ('#' atau link tidak valid -> kosong) agar lolos validasi type="url"
+  form.github = toSafeUrl(current.github)
   form.email = current.email
-  form.linkedin = current.linkedin
+  form.linkedin = toSafeUrl(current.linkedin)
   filledFor.value = current.id
 }
 
@@ -65,14 +70,11 @@ function buildPayload() {
     name: form.name.trim(),
     githubUsername: form.githubUsername.trim(),
     role: form.role.trim(),
-    skills: form.skills
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean),
+    skills: splitUnique(form.skills), // duplikat dibuang
     bio: form.bio.trim(),
-    github: form.github.trim(),
+    github: toSafeUrl(form.github),
     email: form.email.trim(),
-    linkedin: form.linkedin.trim(),
+    linkedin: toSafeUrl(form.linkedin),
   }
 }
 
@@ -83,6 +85,19 @@ async function saveMember() {
   if (!form.name.trim() || !form.role.trim()) {
     saveStatus.value = 'error'
     saveError.value = 'Nama dan peran anggota wajib diisi.'
+    return
+  }
+
+  // link boleh kosong, tetapi bila diisi harus http(s) / email yang valid (tolak javascript: dll.)
+  const filled = (value) => !['', '#'].includes(value.trim())
+  const invalid = [
+    filled(form.github) && !toSafeUrl(form.github) && 'Link GitHub',
+    filled(form.linkedin) && !toSafeUrl(form.linkedin) && 'LinkedIn',
+    filled(form.email) && !toMailto(form.email) && 'Email',
+  ].filter(Boolean)
+  if (invalid.length) {
+    saveStatus.value = 'error'
+    saveError.value = `${invalid.join(', ')} tidak valid. Gunakan alamat https:// atau email yang benar.`
     return
   }
 
@@ -183,13 +198,13 @@ onMounted(() => {
             <input v-model="form.githubUsername" type="text" placeholder="username" @blur="syncGithubLink" />
           </label>
           <label>Link GitHub
-            <input v-model="form.github" type="text" placeholder="https://github.com/username" />
+            <input v-model="form.github" type="url" placeholder="https://github.com/username" />
           </label>
           <label>Email
             <input v-model="form.email" type="email" placeholder="nama@email.com" />
           </label>
           <label>LinkedIn
-            <input v-model="form.linkedin" type="text" placeholder="https://www.linkedin.com/in/..." />
+            <input v-model="form.linkedin" type="url" placeholder="https://www.linkedin.com/in/..." />
           </label>
         </div>
 

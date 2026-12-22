@@ -45,7 +45,10 @@ export const useProjectsStore = defineStore('projects', () => {
   // Tambah proyek -> POST ke MockAPI, lalu masukkan ke store
   async function createProject(fields) {
     const saved = await createProjectApi(fields)
-    projects.value.push(saved)
+    // daftar hanya diperbarui bila sudah termuat; bila GET /projects sebelumnya gagal,
+    // halaman Kelola Proyek akan mengambil ulang daftar lengkap dari server
+    if (status.value === 'success') projects.value.push(saved)
+    else if (status.value === 'error') status.value = 'idle'
     return saved
   }
 

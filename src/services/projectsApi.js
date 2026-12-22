@@ -33,6 +33,13 @@ function getBaseUrl() {
 
 const asArray = (value) => (Array.isArray(value) ? value : [])
 
+// id anggota dari API bisa angka (2) atau string ("2") -> selalu jadikan angka
+const toMemberId = (value) => Number(value)
+const asMemberIds = (value) =>
+  asArray(value)
+    .map(toMemberId)
+    .filter((id) => Number.isInteger(id) && id > 0)
+
 // Ambil hanya field yang dibutuhkan UI (nama field MockAPI -> nama field aplikasi)
 export function mapProject(raw) {
   return {
@@ -41,11 +48,13 @@ export function mapProject(raw) {
     summary: raw.summary ?? '',
     category: raw.category ?? '',
     technologies: asArray(raw.technologies),
-    memberIds: asArray(raw.memberIds),
+    memberIds: asMemberIds(raw.memberIds),
     background: raw.background ?? '',
     goals: raw.goals ?? '',
     features: asArray(raw.features),
-    contributions: asArray(raw.contributions),
+    contributions: asArray(raw.contributions)
+      .filter((item) => item && typeof item === 'object')
+      .map((item) => ({ ...item, memberId: toMemberId(item.memberId) })),
     screenshots: asArray(raw.screenshots),
     repoUrl: raw.repoUrl ?? '',
     demoUrl: raw.demoUrl ?? '',

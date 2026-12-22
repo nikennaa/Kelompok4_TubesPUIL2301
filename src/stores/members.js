@@ -113,9 +113,15 @@ export const useMembersStore = defineStore('members', () => {
   // Tambah anggota -> POST ke MockAPI, lalu masukkan ke store
   async function createMember(fields) {
     const saved = await createMemberApi(fields)
-    baseMembers.value = [...baseMembers.value, saved].sort((a, b) => a.id - b.id)
-    status.value = 'success'
-    fetchGithubProfiles()
+    // daftar hanya diperbarui bila sudah termuat; bila GET /members sebelumnya gagal,
+    // halaman Kelola Anggota akan mengambil ulang daftar lengkap dari server
+    if (['success', 'empty'].includes(status.value)) {
+      baseMembers.value = [...baseMembers.value, saved].sort((a, b) => a.id - b.id)
+      status.value = 'success'
+      fetchGithubProfiles()
+    } else if (status.value === 'error') {
+      status.value = 'idle'
+    }
     return saved
   }
 

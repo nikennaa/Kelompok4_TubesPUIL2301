@@ -1,12 +1,37 @@
 <script setup>
-import { ref } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { navLinks as links } from '../../data/navigation'
 
 const menuOpen = ref(false)
+const toggleButton = ref(null)
 const route = useRoute()
 
 const isActive = (link) => link.match.includes(route.name)
+
+// Tombol Escape menutup menu mobile, lalu fokus kembali ke tombol menu (aksesibilitas keyboard)
+function onKeydown(event) {
+  if (event.key === 'Escape' && menuOpen.value) {
+    menuOpen.value = false
+    toggleButton.value?.focus()
+  }
+}
+
+// Listener hanya aktif selama menu terbuka
+watch(menuOpen, (open) => {
+  if (open) window.addEventListener('keydown', onKeydown)
+  else window.removeEventListener('keydown', onKeydown)
+})
+
+// Pindah halaman (termasuk tombol back browser) -> menu ditutup
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
+
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
@@ -16,6 +41,7 @@ const isActive = (link) => link.match.includes(route.name)
     </RouterLink>
 
     <button
+      ref="toggleButton"
       class="mobile-menu"
       type="button"
       aria-label="Toggle menu"
