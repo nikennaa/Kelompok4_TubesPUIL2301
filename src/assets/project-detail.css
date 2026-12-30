@@ -132,6 +132,11 @@
   overflow-wrap: anywhere;
 }
 
+/* Paragraf di dalam section (mis. Background) rata kiri-kanan */
+.detail-section > p {
+  text-align: justify;
+}
+
 .detail-main p,
 .detail-feature-list {
   margin: 0 0 14px;
@@ -404,11 +409,6 @@
   text-align: center;
 }
 
-.detail-edit-button {
-  width: 100%;
-  justify-content: center;
-}
-
 /* ---------- Halaman edit ---------- */
 .detail-edit-bg {
   background: #f7f7f9; /* putih sedikit keabuan agar kartu form tetap terlihat */
@@ -553,17 +553,17 @@
   align-items: center;
   gap: 5px;
   padding: 7px 11px;
-  border: 1px solid var(--pink-line);
+  border: 1px solid var(--pink);
   border-radius: 8px;
-  background: var(--pink-soft);
-  color: var(--pink);
+  background: var(--pink);
+  color: var(--white);
   font-size: 12px;
   font-weight: 700;
+  transition: transform 0.2s;
 }
 
 .detail-lightbox-open:hover {
-  background: var(--pink);
-  color: var(--white);
+  transform: translateY(-2px);
 }
 
 .detail-lightbox-close {
@@ -589,15 +589,16 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 18px;
+  padding: 28px 18px; /* jarak atas-bawah | kiri-kanan */
   background: var(--tint);
   overflow: auto;
 }
 
 .detail-lightbox-image {
   display: block;
-  max-width: 100%;
-  max-height: 70vh;
+  min-width: 0; /* foto lebar boleh mengecil, tombol kiri-kanan tidak terdorong */
+  flex: 1; /* semua foto mengisi ruang di antara tombol, jadi lebarnya sama */
+  max-height: calc(100vh - 160px); /* tinggi layar dikurangi judul dan jarak popup */
   border-radius: 10px;
   object-fit: contain;
 }
@@ -790,6 +791,14 @@
 
   .detail-lightbox-bar {
     flex-wrap: wrap;
+  }
+
+  .detail-lightbox-stage {
+    padding-inline: 12px;
+  }
+
+  .detail-lightbox-image {
+    max-height: calc(100vh - 220px);
   }
 }
 

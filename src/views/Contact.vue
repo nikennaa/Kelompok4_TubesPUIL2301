@@ -436,14 +436,25 @@ const links = (m) => ({
   }
 }
 
+/* TABLET KECIL */
+@media (max-width: 700px) {
+  .contact-animation {
+    align-self: center;
+    width: 100%;
+  }
+
+  .contact-actions a {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 /* MOBILE */
 @media (max-width: 600px) {
 
   .contact-animation {
-    align-self: center;
     flex-basis: auto;
     min-height: 230px;
-    width: 100%;
   }
 
   .phone-circle {
@@ -461,11 +472,6 @@ const links = (m) => ({
 
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact-actions a {
-    flex: 1;
-    justify-content: center;
   }
 }
 

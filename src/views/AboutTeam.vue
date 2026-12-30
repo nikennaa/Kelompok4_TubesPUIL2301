@@ -150,33 +150,6 @@ onMounted(() => {
   padding-block: 80px;
 }
 
-.about-heading {
-  margin-bottom: 36px;
-}
-
-.about-heading h2 {
-  margin: 0 0 10px;
-  color: var(--pink);
-  font:
-    800 clamp(30px, 4vw, 44px) / 1.2 Manrope,
-    sans-serif;
-  letter-spacing: -0.03em;
-}
-
-.about-heading h3 {
-  margin: 0 0 10px;
-  font:
-    700 20px Manrope,
-    sans-serif;
-}
-
-.about-heading p {
-  max-width: 600px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
 .about-status {
   display: flex;
   flex-wrap: wrap;

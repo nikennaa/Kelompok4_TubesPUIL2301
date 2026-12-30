@@ -204,7 +204,6 @@ src/
 │   │   └── MemberCard.vue
 │   └── ui/                 # komponen UI generik (reusable murni)
 │       ├── AppButton.vue
-│       ├── SectionHeading.vue
 │       └── SocialIcon.vue
 ├── composables/useProjectFilter.js
 ├── stores/                 # Pinia: projects.js, members.js
@@ -254,7 +253,6 @@ App
 | --- | --- | --- | --- |
 | **`ui/AppButton.vue`** | `to` (String/Object), `variant` (`primary`/`ghost`), `size` (`md`/`sm`), `type` | TeamIdentity, TeamSummary, ProjectHighlight, ProjectCard, MemberCard, AboutTeam, ProjectShowcase, ProjectDetail, ProjectEdit | Satu komponen untuk dua peran: jika `to` diisi → render `<RouterLink>`, jika tidak → `<button>`. Isi tombol lewat `<slot />` |
 | **`ui/SocialIcon.vue`** | `name` (`github`/`linkedin`/`mail`), `size` | Contact | Ikon SVG inline tanpa library ikon |
-| **`ui/SectionHeading.vue`** | `title`, `subtitle`, `description` | **belum dipakai** di halaman mana pun (heading saat ini ditulis langsung di tiap view) | Judul section yang konsisten; subtitle/description opsional (`v-if`) |
 | **`project/ProjectCard.vue`** | `project` (Object, required) | ProjectShowcase **dan** ProjectHighlight (Home) | Kartu proyek: cover, kategori, judul, ringkasan, tag teknologi, tombol *View Detail Project* |
 | **`project/ProjectCover.vue`** | `project`, `interval` (default 3500) | ProjectCard | Slideshow foto `screenshots` (crossfade); jalan hanya saat terlihat (IntersectionObserver), menghormati `prefers-reduced-motion`, fallback gradient bila tidak ada foto |
 | **`project/ProjectSpotlight.vue`** | `projects` (Array), `interval` (default 2800) | ProjectShowcase | Carousel dokumentasi; autoplay + drag/swipe + panah keyboard; tiap foto link ke detail |

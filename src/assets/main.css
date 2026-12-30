@@ -9,9 +9,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 @import './base.css';       /* 1. warna (token) + reset */
-@import './layout.css';     /* 2. navbar, footer, container, judul */
+@import './layout.css';     /* 2. navbar, footer, container */
 @import './components.css'; /* 3. button dan komponen reusable */
-@import './home.css';       /* 4. halaman Home */
-@import './contact.css';    /* 5. halaman Contact */
-@import './project-detail.css';
-@import './manage.css';         /* 7. halaman Kelola Proyek & Kelola Anggota */
+@import './project-detail.css'; /* 4. halaman Detail & Edit Proyek */
+@import './manage.css';         /* 5. halaman Kelola Proyek & Kelola Anggota */

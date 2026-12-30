@@ -338,8 +338,8 @@ const demoLink = computed(() => toSafeUrl(project.value?.demoUrl))
         </section>
 
         <section class="detail-section">
-          <span class="detail-eyebrow">04 / CONTRIBUTIONS</span>
-          <h2>Made together</h2>
+          <span class="detail-eyebrow">04 / CONTRIBUTION</span>
+          <h2>Made by</h2>
           <ul v-if="contributorRows.length" class="detail-contribution-list">
             <li v-for="member in contributorRows" :key="member.id" class="detail-contribution-item">
               <div class="detail-contribution-avatar">
@@ -501,7 +501,7 @@ const demoLink = computed(() => toSafeUrl(project.value?.demoUrl))
           <a
             v-if="demoLink"
             :href="demoLink"
-            class="button button-ghost detail-action-button"
+            class="button detail-action-button"
             target="_blank"
             rel="noopener"
           >
